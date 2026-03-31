@@ -1,0 +1,33 @@
+Source: katsdptelstate
+Section: python
+Priority: optional
+Maintainer: KERN packaging <packaging@kernsuite.info>
+Uploaders: Athanaseus Javas Ramaila <aramaila@sarao.ac.za>
+Build-Depends: debhelper-compat (= 13),
+               dh-python,
+               python3-all,
+               python3-setuptools,
+               python3-katversion,
+               python3-numpy,
+               python3-redis,
+               python3-msgpack,
+               python3-hiredis,
+               python3-aioredis,
+               python3-pytest,
+               python3-lupa,
+               python3-fakeredis,
+               python3-cityhash (>= 0.4.9)
+Standards-Version: 4.7.2.0
+Homepage: https://github.com/ska-sa/katsdptelstate
+Vcs-Git: https://github.com/kernsuite-debian/katsdptelstate.git
+X-Python-Version: >= 3.12
+
+Package: python3-katsdptelstate
+Architecture: any
+Multi-Arch: foreign
+Depends: ${misc:Depends}, ${shlibs:Depends}, ${python3:Depends}
+Description: aMeerKAT Science Data Processor Telescope State
+ This is a client package that allows connection to a database
+ that stores telescope state information for the Science Data
+ Processor of the MeerKAT radio telescope.
+ This database is colloquially known as telstate.

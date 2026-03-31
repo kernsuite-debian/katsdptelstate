@@ -1,0 +1,7 @@
+katsdptelstate (1.0.0-1kern1) noble; urgency=low
+
+  [ Athanaseus Javas Ramaila ]
+  * Initial release
+  * Build for noble
+
+ -- KERN packaging <packaging@kernsuite.info>  Tue, 31 Mar 2026 08:39:29 +0200

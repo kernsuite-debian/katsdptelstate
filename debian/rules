@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME=katsdptelstate
+export PYBUILD_TEST_ARGS={dir}/katsdptelstate/test
+# Set the test runner to pytest
+export PYBUILD_TEST_RUNNER=pytest
+
+# If you want to force certain flags regardless of the build-box CPU:
+# export CFLAGS += -msse4.2
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+override_dh_auto_test:
+	# Ignore the specific test file that requires the missing rdbtools
+	PYBUILD_SYSTEM=custom \
+	PYBUILD_TEST_ARGS="cd {build_dir}; {interpreter} -m pytest --ignore={dir}/katsdptelstate/test/test_rdb_handling.py {dir}/katsdptelstate/test" dh_auto_test
